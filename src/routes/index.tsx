@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type PointerEvent } from "react";
+import { ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { CyberBrainCanvas } from "@/components/CyberBrainCanvas";
 import { COMMERCIAL_PLANS, MODULES_DATA, WHATSAPP_URL, type CommercialPlan } from "@/lib/cyber";
 
@@ -114,7 +116,7 @@ function IndexPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background/80 px-[5vw] py-3.5 backdrop-blur-md">
+      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background/80 px-[5vw] py-3.5 backdrop-blur-md">
         <a href="#inicio" className="flex items-center gap-2.5 font-display font-extrabold tracking-[0.2em]" aria-label="CYBER AI">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" className="h-7 w-7 text-cyber-gold" aria-hidden="true">
             <path d="M3 24 6 10l6 7 4-11 4 11 6-7 3 14z" />
@@ -122,16 +124,24 @@ function IndexPage() {
           </svg>
           CYBER AI
         </a>
-        <nav aria-label="Principal" className="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-6 text-sm text-muted-foreground xl:flex">
           <a href="#inicio" className="transition-colors hover:text-cyber-blue">Início</a>
           <a href="#ferramentas" className="transition-colors hover:text-cyber-blue">Ferramentas</a>
           <a href="#planos" className="transition-colors hover:text-cyber-blue">Planos</a>
           <a href="#sobre" className="transition-colors hover:text-cyber-blue">Sobre</a>
           <a href="#suporte" className="transition-colors hover:text-cyber-blue">Suporte</a>
         </nav>
-        <Link to="/cliente" className="cyber-btn cyber-btn-active px-3.5 py-2 text-xs">
-          ÁREA DO CLIENTE
-        </Link>
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          <Link to="/cliente" className="cyber-btn cyber-btn-active flex-1 px-3 py-2 text-xs sm:flex-none">
+            ÁREA DO CLIENTE
+          </Link>
+          <Button asChild variant="outline" size="sm" className="h-auto flex-1 border-cyber-gold py-2 text-xs text-cyber-gold sm:flex-none">
+            <Link to="/admin/login">
+              <ShieldCheck aria-hidden="true" />
+              Painel administrativo
+            </Link>
+          </Button>
+        </div>
       </header>
 
       <main>

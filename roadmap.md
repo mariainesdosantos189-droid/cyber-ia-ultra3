@@ -4,6 +4,7 @@
 - [ ] Confirmar com o usuário que ele entrou em /admin/login com a própria senha (só ele sabe a senha)
 
 ## Done
+- [x] Adicionar botão de acesso ao painel administrativo na página inicial
 - [x] Promover miguelfer1eira@gmail.com para administrador e verificar acesso ao painel em /admin/login
 
 ## Done
