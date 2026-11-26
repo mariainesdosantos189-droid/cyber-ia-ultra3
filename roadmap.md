@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Open
+- [ ] Configurar o uso de mariainesdosantos189@gmail.com nas aprovações (aguarda confirmação: avisos por e-mail, acesso administrativo ou ambos)
 - [ ] Confirmar com o usuário que ele entrou em /admin/login com a própria senha (só ele sabe a senha)
 
 ## Done
