@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795662026502,
+      "tag": "0000_cyber_ai_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795662046118,
+      "tag": "0001_user_roles_admin_select",
+      "breakpoints": true
+    }
+  ]
+}

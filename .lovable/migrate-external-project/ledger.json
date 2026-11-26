@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "artifact": "cyber-ai-completo.zip",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "site/index.html, site/cliente.html, site/admin.html, site/cyber.css",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Completed and verified in Playwright on desktop and mobile."
+    },
+    {
+      "capability": "schema",
+      "source": "supabase/sql/01_schema.sql, 02_assinaturas.sql, 03_ia.sql",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Applied migrations 0000_cyber_ai_schema.sql and 0001_user_roles_admin_select.sql."
+    },
+    {
+      "capability": "records",
+      "source": "supabase (no export included in archive)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request CSV/JSON table exports from the user after preview if existing data exists."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "Supabase Auth + admin_logins username mapping",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Enable email auth, implement admin username/email login server function, and request existing user export or initial admin account setup."
+    },
+    {
+      "capability": "authorization",
+      "source": "is_admin(), can_chat(), my_access(), guard_profile_update(), RLS",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Enforced via public.user_roles + has_role() + RLS + unit tests."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "No file storage buckets or uploads detected in archive."
+    },
+    {
+      "capability": "external_providers_whatsapp_deephat",
+      "source": "WhatsApp wa.me/message/KMZ634JJPJPFG1, DeepHat app.deephat.ai",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Preserved exact WhatsApp links/modal messages and DeepHat workflow."
+    },
+    {
+      "capability": "external_providers_ai",
+      "source": "supabase/functions/ai-reply/index.ts (Claude / NVIDIA)",
+      "outcome": "migrate",
+      "status": "migrated",
+      "next_action": "Implemented via Lovable AI Gateway (Claude models without extra keys) + optional NVIDIA_API_KEY fallback; live auto-reply awaits active client test once admin approves a client."
+    },
+    {
+      "capability": "external_providers_email_notify",
+      "source": "supabase/functions/notify/index.ts (SMTP via denomailer)",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "SMTP credentials/provider not supplied; in-app realtime notifications migrated, email notifications require configuring Lovable transactional email or an HTTP email provider."
+    },
+    {
+      "capability": "public_endpoints_webhooks",
+      "source": "admin-login, ai-reply, notify edge functions",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Replaced with TanStack Start server functions adminLoginFn and triggerAiReplyFn."
+    },
+    {
+      "capability": "schedules",
+      "source": "02_assinaturas.sql pg_cron expire_subscriptions hourly",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Live expiration enforced by can_chat() + on-demand admin_check_expiry() on Subscriptions tab (pg_cron not enabled on project)."
+    },
+    {
+      "capability": "secrets",
+      "source": "Optional NVIDIA_API_KEY / ANTHROPIC_API_KEY / SMTP",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "No external keys required for core app or Lovable AI Claude models; request NVIDIA_API_KEY only if user uses NVIDIA models."
+    },
+    {
+      "capability": "cutover",
+      "source": "Vercel static site + external Supabase",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Publish on Lovable and create/promote the initial admin user."
+    },
+    {
+      "capability": "verification",
+      "source": "Full end-to-end build, UI, auth, chat, admin, and subscription checks",
+      "outcome": "migrate",
+      "status": "partial",
+      "next_action": "Verified build, unit tests, /, /cliente, /admin/login UI and server fn; authenticated admin/client chat flow awaits creating the initial admin user or importing existing users."
+    }
+  ]
+}

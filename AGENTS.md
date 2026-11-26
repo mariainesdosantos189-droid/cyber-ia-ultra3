@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+
+- Keep user roles exclusively in `public.user_roles` checked via `public.has_role()` / `public.is_admin()`; never derive admin access from client state or profile columns.
+- Keep privileged operations (admin username login and AI auto-reply generation) inside TanStack Start server functions in `src/lib/cyber.functions.ts` with dynamic `supabaseAdmin` imports inside handlers.
+- Keep client portal (`/cliente`) and admin panel (`/admin`, `/admin/login`) on `ssr: false` routes so browser-stored sessions hydrate cleanly without SSR redirect loops.
