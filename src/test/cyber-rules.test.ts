@@ -6,6 +6,7 @@ import {
   formatDateBR,
   getClientAccessError,
   mergeConversationTurns,
+  translateAuthError,
 } from "../lib/cyber";
 
 describe("CYBER AI access and subscription rules", () => {
@@ -69,5 +70,15 @@ describe("CYBER AI access and subscription rules", () => {
     ]);
     expect(formatDateBR("2026-11-26")).toBe("26/11/2026");
     expect(formatCurrencyBRL(1399)).toBe("R$ 1399,00");
+  });
+
+  it("translates common auth errors into clear Portuguese messages", () => {
+    expect(translateAuthError("Email not confirmed")).toBe(
+      "Confirme o link enviado para o seu e-mail antes de entrar.",
+    );
+    expect(translateAuthError("Invalid login credentials")).toBe("E-mail ou senha inválidos.");
+    expect(translateAuthError("This email address is not allowed.")).toContain(
+      "endereço de e-mail real e válido",
+    );
   });
 });

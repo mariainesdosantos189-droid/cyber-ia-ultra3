@@ -210,6 +210,29 @@ export function getClientAccessError(accessCode: string | null | undefined): str
   return "Sua assinatura ainda não está ativa.";
 }
 
+export function translateAuthError(message: string | null | undefined): string {
+  const m = (message ?? "").toLowerCase();
+  if (m.includes("email not confirmed")) {
+    return "Confirme o link enviado para o seu e-mail antes de entrar.";
+  }
+  if (m.includes("invalid login credentials")) {
+    return "E-mail ou senha inválidos.";
+  }
+  if (m.includes("already registered") || m.includes("already been registered")) {
+    return "Este e-mail já está cadastrado. Use a opção Já tenho conta para entrar.";
+  }
+  if (m.includes("email address is not allowed") || m.includes("invalid format")) {
+    return "Informe um endereço de e-mail real e válido (evite e-mails fictícios ou com erro de digitação).";
+  }
+  if (m.includes("rate limit") || m.includes("too many requests")) {
+    return "Muitas tentativas em sequência. Aguarde alguns instantes e tente novamente.";
+  }
+  if (m.includes("password")) {
+    return "A senha precisa ter pelo menos 8 caracteres.";
+  }
+  return message || "Não foi possível concluir a solicitação. Tente novamente.";
+}
+
 export function mergeConversationTurns(
   messages: readonly { sender_type: string; content: string }[],
 ): { role: "user" | "assistant"; content: string }[] {

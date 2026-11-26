@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { translateAuthError } from "@/lib/cyber";
 
 const AI_FIELDS = [
   ["model_basic", "Modelo Basic e Diário"],
@@ -39,7 +40,7 @@ export function AdminSettings({ onSignedOut }: { onSignedOut: () => void }) {
   const handlePasswordChange = async () => {
     if (newPassword.length < 12) return setPassMsg("Use pelo menos 12 caracteres.");
     const { error } = await supabase.auth.updateUser({ password: newPassword });
-    setPassMsg(error ? error.message : "Senha alterada.");
+    setPassMsg(error ? translateAuthError(error.message) : "Senha alterada.");
     if (!error) setNewPassword("");
   };
 

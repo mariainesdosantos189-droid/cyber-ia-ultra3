@@ -9,11 +9,17 @@ import {
   CLIENT_HELLO_MSG,
   formatDateTimeBR,
   getClientAccessError,
+  translateAuthError,
 } from "@/lib/cyber";
 import { triggerAiReplyFn } from "@/lib/cyber.functions";
 
 export const Route = createFileRoute("/cliente")({
   ssr: false,
+  pendingComponent: () => (
+    <div className="cyber-bg-portal grid min-h-screen place-items-center text-sm text-muted-foreground">
+      Carregando área do cliente...
+    </div>
+  ),
   head: () => ({
     meta: [
       { title: "CYBER AI — Área do cliente" },
@@ -87,28 +93,34 @@ function ClientePage() {
   }, []);
 
   const enterClient = useCallback(async () => {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      setView("login");
-      return;
-    }
-    const [{ data: profile }, { data: accessCode }] = await Promise.all([
-      supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
-      supabase.rpc("my_access"),
-    ]);
-    const errMsg = !profile ? "Esta área é exclusiva para clientes." : getClientAccessError(accessCode);
-    if (errMsg) {
-      await supabase.auth.signOut();
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        setView("login");
+        return;
+      }
+      const [{ data: profile }, { data: accessCode }] = await Promise.all([
+        supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+        supabase.rpc("my_access"),
+      ]);
+      const errMsg = !profile ? "Esta área é exclusiva para clientes." : getClientAccessError(accessCode);
+      if (errMsg) {
+        await supabase.auth.signOut().catch(() => {});
+        setMe(null);
+        setLoginMsg(errMsg);
+        setView("login");
+        return;
+      }
+      setMe(profile);
+      setView("chat");
+      await loadConvs();
+    } catch {
       setMe(null);
-      setLoginMsg(errMsg);
+      setLoginMsg("Não foi possível verificar sua sessão. Tente entrar novamente.");
       setView("login");
-      return;
     }
-    setMe(profile);
-    setView("chat");
-    await loadConvs();
   }, [loadConvs]);
 
   useEffect(() => {
@@ -117,10 +129,15 @@ function ClientePage() {
     } = supabase.auth.onAuthStateChange((ev) => {
       if (ev === "PASSWORD_RECOVERY") setView("recovery");
     });
-    void supabase.auth.getSession().then(({ data }) => {
-      if (data.session) void enterClient();
-      else setView("cad");
-    });
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (data.session) void enterClient();
+        else setView("cad");
+      })
+      .catch(() => {
+        setView("cad");
+      });
     return () => subscription.unsubscribe();
   }, [enterClient]);
 
@@ -173,34 +190,44 @@ function ClientePage() {
     if (cadPass.length < 8) return setCadMsg("A senha precisa ter pelo menos 8 caracteres.");
     if (cadPass !== cadPass2) return setCadMsg("As senhas não conferem.");
     setBusy(true);
-    const { error } = await supabase.auth.signUp({
-      email: cadEmail.trim(),
-      password: cadPass,
-      options: {
-        data: { name: cadName.trim() },
-        emailRedirectTo: `${window.location.origin}/cliente`,
-      },
-    });
-    setBusy(false);
-    if (error) return setCadMsg(error.message);
-    await supabase.auth.signOut();
-    setCadDone(true);
-    setCadMsg(
-      "Seu cadastro foi recebido! Confirme seu e-mail e aguarde a aprovação da administração da CYBER AI.",
-    );
+    try {
+      const { error } = await supabase.auth.signUp({
+        email: cadEmail.trim(),
+        password: cadPass,
+        options: {
+          data: { name: cadName.trim() },
+          emailRedirectTo: `${window.location.origin}/cliente`,
+        },
+      });
+      setBusy(false);
+      if (error) return setCadMsg(translateAuthError(error.message));
+      await supabase.auth.signOut().catch(() => {});
+      setCadDone(true);
+      setCadMsg(
+        "Seu cadastro foi recebido! Confirme seu e-mail e aguarde a aprovação da administração da CYBER AI.",
+      );
+    } catch {
+      setBusy(false);
+      setCadMsg("Não foi possível enviar seu cadastro. Tente novamente.");
+    }
   };
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
     setLoginMsg("");
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: loginEmail.trim(),
-      password: loginPass,
-    });
-    setBusy(false);
-    if (error) return setLoginMsg("E-mail ou senha inválidos.");
-    await enterClient();
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: loginEmail.trim(),
+        password: loginPass,
+      });
+      setBusy(false);
+      if (error) return setLoginMsg(translateAuthError(error.message));
+      await enterClient();
+    } catch {
+      setBusy(false);
+      setLoginMsg("Não foi possível entrar agora. Tente novamente.");
+    }
   };
 
   const handleForgot = async () => {

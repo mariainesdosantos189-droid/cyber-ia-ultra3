@@ -3,6 +3,11 @@ import { AdminPanel } from "@/components/admin/AdminPanel";
 
 export const Route = createFileRoute("/admin/login")({
   ssr: false,
+  pendingComponent: () => (
+    <div className="cyber-bg-portal grid min-h-screen place-items-center text-sm text-muted-foreground">
+      Carregando painel administrativo...
+    </div>
+  ),
   head: () => ({
     meta: [
       { title: "CYBER AI — Acesso administrativo" },

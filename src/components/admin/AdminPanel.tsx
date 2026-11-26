@@ -44,29 +44,35 @@ export function AdminPanel() {
 
   const boot = useCallback(async () => {
     setLoading(true);
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      setAdmin(null);
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        setAdmin(null);
+        setLoading(false);
+        return;
+      }
+      const [{ data: profile }, { data: roles }] = await Promise.all([
+        supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+        supabase.from("user_roles").select("user_id, role"),
+      ]);
+      const admSet = new Set((roles ?? []).filter((r) => r.role === "admin").map((r) => r.user_id));
+      if (!profile || !admSet.has(user.id) || profile.approval_status !== "APROVADO") {
+        await supabase.auth.signOut().catch(() => {});
+        setAdmin(null);
+        setLoginMsg("Acesso exclusivo do administrador.");
+        setLoading(false);
+        return;
+      }
+      setAdminIds(admSet);
+      setAdmin(profile);
       setLoading(false);
-      return;
-    }
-    const [{ data: profile }, { data: roles }] = await Promise.all([
-      supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
-      supabase.from("user_roles").select("user_id, role"),
-    ]);
-    const admSet = new Set((roles ?? []).filter((r) => r.role === "admin").map((r) => r.user_id));
-    if (!profile || !admSet.has(user.id) || profile.approval_status !== "APROVADO") {
-      await supabase.auth.signOut();
+    } catch {
       setAdmin(null);
-      setLoginMsg("Acesso exclusivo do administrador.");
+      setLoginMsg("Não foi possível verificar a sessão. Tente entrar novamente.");
       setLoading(false);
-      return;
     }
-    setAdminIds(admSet);
-    setAdmin(profile);
-    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -153,19 +159,28 @@ export function AdminPanel() {
     e.preventDefault();
     setLoginMsg("");
     setSubmitting(true);
-    const res = await doAdminLogin({ data: { username, password } });
-    if (!res.ok) {
+    try {
+      const res = await doAdminLogin({ data: { username, password } });
+      if (!res.ok) {
+        setSubmitting(false);
+        setLoginMsg(res.error);
+        return;
+      }
+      const { error } = await supabase.auth.setSession({
+        access_token: res.access_token,
+        refresh_token: res.refresh_token,
+      });
       setSubmitting(false);
-      return setLoginMsg(res.error);
+      if (error) {
+        setLoginMsg("Falha ao iniciar a sessão.");
+        return;
+      }
+      setPassword("");
+      await boot();
+    } catch {
+      setSubmitting(false);
+      setLoginMsg("Não foi possível conectar ao servidor. Tente novamente.");
     }
-    const { error } = await supabase.auth.setSession({
-      access_token: res.access_token,
-      refresh_token: res.refresh_token,
-    });
-    setSubmitting(false);
-    if (error) return setLoginMsg("Falha ao iniciar a sessão.");
-    setPassword("");
-    await boot();
   };
 
   const handleApprovalAction = async (userId: string, status: string) => {
