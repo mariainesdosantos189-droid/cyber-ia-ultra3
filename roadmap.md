@@ -2,9 +2,9 @@
 
 ## Open
 - [ ] Confirmar com o usuário que ele entrou em /admin/login com a própria senha (só ele sabe a senha)
-- [ ] Decidir se o plano INTERMEDIÁRIO passa a se chamar ADVANCED (aguarda resposta)
 
 ## Done
+- [x] Decidir nome do terceiro plano: manter INTERMEDIÁRIO
 - [x] Atualizar preços: Diário R$ 9,90/dia, Basic R$ 29,90/mês, Intermediário R$ 59,90/mês, PRO V3 R$ 99,90/mês
 - [x] Decidir o texto da tela inicial sobre a IA: manter como está, sem alteração
 - [x] Definição sobre mariainesdosantos189@gmail.com: aprovações ficam só no painel administrativo, sem uso do e-mail
