@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Open
+- [ ] Renovar a página inicial com o visual de terminal verde da referência, preservando planos e acessos
 - [ ] Confirmar com o usuário que ele entrou em /admin/login com a própria senha (só ele sabe a senha)
 
 ## Done

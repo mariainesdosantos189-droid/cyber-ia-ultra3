@@ -359,3 +359,85 @@
     transition: none !important;
   }
 }
+
+/* Terminal palette is scoped to the commercial homepage, not the portals. */
+.terminal-home {
+  --background: oklch(0.12 0.006 170);
+  --foreground: oklch(0.94 0.008 150);
+  --card: oklch(0.155 0.007 170);
+  --primary: oklch(0.86 0.25 148);
+  --primary-foreground: oklch(0.13 0.02 150);
+  --secondary: oklch(0.18 0.008 170);
+  --muted-foreground: oklch(0.67 0.014 160);
+  --border: oklch(0.85 0.03 150 / 18%);
+  --input: var(--border);
+  --accent: oklch(0.23 0.035 150);
+  --accent-foreground: var(--foreground);
+  --ring: var(--primary);
+  --terminal-glow: oklch(0.86 0.25 148 / 25%);
+  --terminal-overlay: oklch(0.12 0.006 170 / 88%);
+  font-family: "Courier New", monospace;
+  letter-spacing: 0;
+}
+.terminal-home a { transition: color 150ms ease; }
+.terminal-home nav a:hover { color: var(--primary); }
+.terminal-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 5%; border-bottom: 1px solid var(--border); background: var(--background); }
+.terminal-logo { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; white-space: nowrap; }
+.terminal-access { display: flex; gap: 10px; }
+.terminal-button { border-radius: 2px; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0; min-height: 40px; }
+.terminal-hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 590px; height: min(740px, 76dvh); overflow: hidden; border-bottom: 1px solid var(--border); }
+.terminal-hero-image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.terminal-hero-content { margin-left: 43%; padding: 55px 5% 85px 0; max-width: 780px; }
+.terminal-eyebrow { display: flex; align-items: center; gap: 9px; color: var(--primary); font-size: 11px; line-height: 1.7; font-weight: 700; }
+.terminal-status { width: 5px; height: 5px; background: var(--primary); }
+.terminal-hero h1 { margin: 20px 0; font-size: 82px; font-weight: 700; line-height: 1; white-space: nowrap; color: var(--primary); text-shadow: 0 0 26px var(--terminal-glow); }
+.terminal-cursor { font-size: 0.65em; animation: terminal-blink 1.6s steps(1) infinite; }
+.terminal-tagline { font-size: 23px; line-height: 1.4; }
+.terminal-description { margin-top: 18px; max-width: 48ch; color: var(--muted-foreground); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; }
+.terminal-hero-foot { position: absolute; bottom: 0; left: 5%; right: 5%; display: flex; align-items: center; justify-content: space-between; padding: 20px 0; color: var(--muted-foreground); font-size: 10px; }
+.terminal-section { padding: 75px 5%; border-bottom: 1px solid var(--border); }
+.terminal-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.terminal-section h2 { font-family: var(--font-sans); margin-top: 12px; font-size: 36px; font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+.terminal-section-heading > p { font-family: var(--font-sans); max-width: 40ch; font-size: 14px; line-height: 1.65; color: var(--muted-foreground); }
+.terminal-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin-top: 36px; }
+.terminal-module { display: flex; gap: 17px; padding: 25px 0; border-top: 1px solid var(--border); }
+.terminal-module > div { flex: 1; }
+.terminal-module h3 { font-size: 13px; font-weight: 700; }
+.terminal-module p { margin-top: 8px; font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+.terminal-section-alt { background: var(--card); }
+.terminal-plan { display: flex; flex-direction: column; padding: 26px 22px; border: 1px solid var(--border); border-radius: 3px; background: var(--background); }
+.terminal-plan-pro { border-color: var(--primary); }
+.terminal-seal { padding: 4px 6px; border: 1px solid var(--primary); color: var(--primary); font-size: 9px; line-height: 1.3; }
+.terminal-about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.terminal-about > p { max-width: 56ch; color: var(--muted-foreground); font-family: var(--font-sans); font-size: 16px; line-height: 1.8; }
+.terminal-footer { padding: 36px 5% 95px; }
+.terminal-home .cyber-wa { width: 48px; height: 48px; border-radius: 4px; animation: none; color: var(--primary-foreground); background: var(--primary); }
+.terminal-dialog { width: 100%; max-width: 460px; max-height: 90dvh; overflow: auto; padding: 26px; border: 1px solid var(--primary); border-radius: 3px; background: var(--card); }
+@keyframes terminal-blink { 50% { opacity: 0; } }
+@media (max-width: 1023px) {
+  .terminal-hero h1 { font-size: 62px; }
+  .terminal-hero-content { margin-left: 40%; }
+  .terminal-tagline { font-size: 21px; }
+}
+@media (max-width: 639px) {
+  .terminal-header { flex-wrap: wrap; gap: 16px; padding: 16px 6%; }
+  .terminal-access { width: 100%; gap: 8px; }
+  .terminal-access .terminal-button { flex: 1; padding: 0 8px; font-size: 10px; min-width: 0; }
+  .terminal-hero { height: auto; min-height: 610px; align-items: flex-end; }
+  .terminal-hero-image { height: 350px; object-position: 15% center; }
+  .terminal-hero-content { width: 100%; margin: 0; padding: 24px 6% 74px; margin-top: 265px; background: var(--terminal-overlay); }
+  .terminal-hero h1 { font-size: 54px; margin: 14px 0; }
+  .terminal-tagline { font-size: 19px; }
+  .terminal-description { font-size: 14px; margin-top: 12px; }
+  .terminal-hero-content .terminal-button { font-size: 10px; padding: 0 13px; }
+  .terminal-hero-foot { left: 6%; right: 6%; font-size: 8px; }
+  .terminal-hero-foot > span:last-child { display: none; }
+  .terminal-section { padding: 48px 6%; }
+  .terminal-section h2 { font-size: 28px; }
+  .terminal-section-heading { display: block; }
+  .terminal-section-heading > p { margin-top: 16px; }
+  .terminal-modules { grid-template-columns: 1fr; margin-top: 26px; }
+  .terminal-about { grid-template-columns: 1fr; gap: 24px; }
+  .terminal-footer { padding-inline: 6%; }
+}
+@media (prefers-reduced-motion: reduce) { .terminal-cursor { animation: none; } }
