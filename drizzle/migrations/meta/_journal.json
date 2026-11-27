@@ -15,6 +15,13 @@
       "when": 1795662046118,
       "tag": "0001_user_roles_admin_select",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795806262696,
+      "tag": "0002_tighten_messages_update_rls",
+      "breakpoints": true
     }
   ]
 }
