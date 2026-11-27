@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   COMMERCIAL_PLANS,
+  DEFAULT_AI_SETTINGS,
   computeAccessStatusLabel,
   formatCurrencyBRL,
   formatDateBR,
@@ -80,5 +81,15 @@ describe("CYBER AI access and subscription rules", () => {
     expect(translateAuthError("This email address is not allowed.")).toContain(
       "endereço de e-mail real e válido",
     );
+  });
+
+  it("keeps exact default admin AI settings for reset", () => {
+    expect(DEFAULT_AI_SETTINGS).toEqual({
+      ai_mode: "manual",
+      model_basic: "anthropic/claude-haiku-4-5",
+      model_advanced: "anthropic/claude-sonnet-5",
+      model_pro: "anthropic/claude-opus-5-5",
+      ai_limit_hour: "30",
+    });
   });
 });

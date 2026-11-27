@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { generateMessage } from "@lovable.dev/ai-gateway";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
-import { hojeBelem, mergeConversationTurns } from "./cyber";
+import { DEFAULT_AI_SETTINGS, hojeBelem, mergeConversationTurns } from "./cyber";
 
 const CYBER_SYSTEM_PROMPT = `Você é a CYBER AI, assistente de cibersegurança defensiva da plataforma CYBER AI. Ajude com proteção de contas e dispositivos, análise de mensagens, links e golpes suspeitos, conscientização, engenharia social ética para treinamento autorizado, simulações educativas de phishing sem captura de credenciais reais, OSINT dentro da lei e da privacidade, e boas práticas de segurança. Não ajude a roubar credenciais, invadir sistemas, criar malware, aplicar golpes ou violar a privacidade de terceiros; recuse com educação e ofereça uma alternativa defensiva. Responda em português do Brasil, de forma clara e objetiva. Se faltar contexto, peça o que for necessário. Não invente fatos nem fontes.`;
 
@@ -213,7 +213,7 @@ export const triggerAiReplyFn = createServerFn({ method: "POST" })
       .eq("sender_type", "ia")
       .in("conversation_id", convIds)
       .gte("created_at", since);
-    const hourlyLimit = Number(cfg["ai_limit_hour"] ?? 30);
+    const hourlyLimit = Number(cfg["ai_limit_hour"] ?? DEFAULT_AI_SETTINGS.ai_limit_hour);
     if ((count ?? 0) >= hourlyLimit) {
       await insertAi("Você atingiu o limite de respostas por hora. Tente novamente mais tarde.");
       return { status: "limit" as const };
@@ -230,10 +230,10 @@ export const triggerAiReplyFn = createServerFn({ method: "POST" })
 
     const selectedModel =
       profile.plan === "PRO_V3"
-        ? (cfg["model_pro"] ?? "anthropic/claude-opus-5-5")
+        ? (cfg["model_pro"] ?? DEFAULT_AI_SETTINGS.model_pro)
         : profile.plan === "INTERMEDIARIO"
-          ? (cfg["model_advanced"] ?? "anthropic/claude-sonnet-5")
-          : (cfg["model_basic"] ?? "anthropic/claude-haiku-4-5");
+          ? (cfg["model_advanced"] ?? DEFAULT_AI_SETTINGS.model_advanced)
+          : (cfg["model_basic"] ?? DEFAULT_AI_SETTINGS.model_basic);
 
     try {
       let replyText: string | null = await callGatewayClaude(selectedModel, turns);

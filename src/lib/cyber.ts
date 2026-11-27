@@ -3,6 +3,14 @@ export const DEEPHAT_URL = "https://app.deephat.ai/";
 export const CLIENT_HELLO_MSG =
   "Bem-vindo à CYBER AI! Envie sua pergunta e nossa equipe preparará uma resposta especializada para você.";
 
+export const DEFAULT_AI_SETTINGS = {
+  ai_mode: "manual",
+  model_basic: "anthropic/claude-haiku-4-5",
+  model_advanced: "anthropic/claude-sonnet-5",
+  model_pro: "anthropic/claude-opus-5-5",
+  ai_limit_hour: "30",
+} as const;
+
 export type PlanCode = "DIARIO" | "BASIC" | "INTERMEDIARIO" | "PRO_V3";
 
 export const PLAN_CODES: readonly PlanCode[] = ["DIARIO", "BASIC", "INTERMEDIARIO", "PRO_V3"];

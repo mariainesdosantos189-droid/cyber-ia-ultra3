@@ -4,6 +4,7 @@
 - [ ] Confirmar com o usuário que ele entrou em /admin/login com a própria senha (só ele sabe a senha)
 
 ## Done
+- [x] Adicionar botão de reset (Restaurar padrão) nas Configurações do painel administrativo
 - [x] Decidir nome do terceiro plano: manter INTERMEDIÁRIO
 - [x] Atualizar preços: Diário R$ 9,90/dia, Basic R$ 29,90/mês, Intermediário R$ 59,90/mês, PRO V3 R$ 99,90/mês
 - [x] Decidir o texto da tela inicial sobre a IA: manter como está, sem alteração
