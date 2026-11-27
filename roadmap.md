@@ -1,13 +1,12 @@
 # Roadmap
 
 ## Open
-- [ ] Configurar o uso de mariainesdosantos189@gmail.com nas aprovações (aguarda confirmação: avisos por e-mail, acesso administrativo ou ambos)
 - [ ] Confirmar com o usuário que ele entrou em /admin/login com a própria senha (só ele sabe a senha)
 
 ## Done
+- [x] Decidir o texto da tela inicial sobre a IA: manter como está, sem alteração
+- [x] Definição sobre mariainesdosantos189@gmail.com: aprovações ficam só no painel administrativo, sem uso do e-mail
 - [x] Adicionar botão de acesso ao painel administrativo na página inicial
 - [x] Promover miguelfer1eira@gmail.com para administrador e verificar acesso ao painel em /admin/login
-
-## Done
 - [x] Migrar o site CYBER AI (página comercial, portal do cliente, painel admin, backend)
 - [x] Corrigir caminhos legados que davam 404 e mensagens de autenticação em português
