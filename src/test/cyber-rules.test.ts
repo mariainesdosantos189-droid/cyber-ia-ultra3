@@ -63,10 +63,10 @@ describe("CYBER AI access and subscription rules", () => {
 
   it("preserves exact plan prices and formats dates/currency in pt-BR", () => {
     expect(COMMERCIAL_PLANS.map((p) => [p.code, p.price])).toEqual([
-      ["DIARIO", "R$ 39,90"],
-      ["BASIC", "R$ 99,90"],
-      ["INTERMEDIARIO", "R$ 1.100,00"],
-      ["PRO_V3", "R$ 1.399,00"],
+      ["DIARIO", "R$ 9,90"],
+      ["BASIC", "R$ 29,90"],
+      ["INTERMEDIARIO", "R$ 59,90"],
+      ["PRO_V3", "R$ 99,90"],
     ]);
     expect(formatDateBR("2026-11-26")).toBe("26/11/2026");
     expect(formatCurrencyBRL(1399)).toBe("R$ 1399,00");

@@ -42,20 +42,20 @@ export const COMMERCIAL_PLANS: CommercialPlan[] = [
     code: "DIARIO",
     title: "☀️ DIÁRIO",
     displayName: "DIÁRIO",
-    price: "R$ 39,90",
+    price: "R$ 9,90",
     unit: "/ dia",
     unitUpper: "DIA",
     buttonVariant: "default",
     buttonLabel: "ASSINAR DIÁRIO",
     features: ["Acesso à Cyber AI por 1 dia", "Liberação após a confirmação do pagamento"],
     whatsappText:
-      "Olá! Tenho interesse no plano CYBER AI DIÁRIO de R$ 39,90 por dia, com acesso de 1 dia à Cyber AI. Gostaria de contratar.",
+      "Olá! Tenho interesse no plano CYBER AI DIÁRIO de R$ 9,90 por dia, com acesso de 1 dia à Cyber AI. Gostaria de contratar.",
   },
   {
     code: "BASIC",
     title: "🥉 BASIC",
     displayName: "BASIC",
-    price: "R$ 99,90",
+    price: "R$ 29,90",
     unit: "/ mês",
     unitUpper: "MÊS",
     buttonVariant: "default",
@@ -71,13 +71,13 @@ export const COMMERCIAL_PLANS: CommercialPlan[] = [
       "Suporte padrão",
     ],
     whatsappText:
-      "Olá! Tenho interesse no plano CYBER AI BASIC de R$ 99,90 por mês. Gostaria de receber informações sobre a contratação.",
+      "Olá! Tenho interesse no plano CYBER AI BASIC de R$ 29,90 por mês. Gostaria de receber informações sobre a contratação.",
   },
   {
     code: "INTERMEDIARIO",
     title: "🥈 INTERMEDIÁRIO",
     displayName: "INTERMEDIÁRIO",
-    price: "R$ 1.100,00",
+    price: "R$ 59,90",
     unit: "/ mês",
     unitUpper: "MÊS",
     seal: "MAIS RECURSOS",
@@ -97,13 +97,13 @@ export const COMMERCIAL_PLANS: CommercialPlan[] = [
       "Suporte especializado",
     ],
     whatsappText:
-      "Olá! Tenho interesse no plano CYBER AI INTERMEDIÁRIO de R$ 1.100,00 por mês. Gostaria de contratar.",
+      "Olá! Tenho interesse no plano CYBER AI INTERMEDIÁRIO de R$ 59,90 por mês. Gostaria de contratar.",
   },
   {
     code: "PRO_V3",
     title: "👑 PRO V3",
     displayName: "PRO V3",
-    price: "R$ 1.399,00",
+    price: "R$ 99,90",
     unit: "/ mês",
     unitUpper: "MÊS",
     seal: "PLANO MAIS COMPLETO",
@@ -125,7 +125,7 @@ export const COMMERCIAL_PLANS: CommercialPlan[] = [
       "Recursos exclusivos do V3 PRO",
     ],
     whatsappText:
-      "Olá! Tenho interesse no plano CYBER AI PRO V3 de R$ 1.399,00 por mês. Gostaria de contratar.",
+      "Olá! Tenho interesse no plano CYBER AI PRO V3 de R$ 99,90 por mês. Gostaria de contratar.",
   },
 ];
 
