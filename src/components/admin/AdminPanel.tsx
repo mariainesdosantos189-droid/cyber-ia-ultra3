@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { formatDateTimeBR } from "@/lib/cyber";
 import { adminLoginFn } from "@/lib/cyber.functions";
+import { CyberRobot } from "@/components/CyberRobot";
 import { AdminConversations } from "./AdminConversations";
 import { AdminSettings } from "./AdminSettings";
 import { AdminSubscriptions } from "./AdminSubscriptions";
@@ -200,7 +201,8 @@ export function AdminPanel() {
   if (!admin) {
     return (
       <main className="cyber-bg-portal min-h-screen px-4 py-[8vh]">
-        <div className="cyber-card mx-auto max-w-[420px] p-6">
+        <CyberRobot className="portal-auth-robot" />
+        <div className="portal-auth-form mx-auto max-w-[420px] p-6">
           <div className="mb-1 flex items-center justify-between">
             <div className="cyber-brand text-2xl">CYBER AI</div>
             <Link to="/" className="text-xs text-cyber-blue hover:underline">Início</Link>
@@ -238,6 +240,7 @@ export function AdminPanel() {
       <aside className="border-b border-border p-3 md:border-b-0 md:border-r">
         <div className="cyber-brand text-xl">CYBER AI</div>
         <div className="text-xs text-muted-foreground">Painel administrativo</div>
+        <CyberRobot className="portal-sidebar-robot" />
         <nav aria-label="Menu" className="mt-3 flex flex-row gap-1.5 overflow-x-auto pb-1 md:flex-col">
           {NAV_ITEMS.map(([k, label]) => (
             <button

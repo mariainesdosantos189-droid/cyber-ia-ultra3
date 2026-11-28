@@ -34,4 +34,5 @@ use the editor.
 - Keep user roles exclusively in `public.user_roles` checked via `public.has_role()` / `public.is_admin()`; never derive admin access from client state or profile columns.
 - Keep privileged operations (admin username login and AI auto-reply generation) inside TanStack Start server functions in `src/lib/cyber.functions.ts` with dynamic `supabaseAdmin` imports inside handlers.
 - Keep client portal (`/cliente`) and admin panel (`/admin`, `/admin/login`) on `ssr: false` routes so browser-stored sessions hydrate cleanly without SSR redirect loops.
-- Scope the commercial homepage's terminal palette and visual rules to `.terminal-home` so client and administrative portals retain their existing design.
+- Define the shared terminal palette in global CSS semantic tokens and reuse it across the homepage and portals so the visual theme stays consistent.
+- Keep the shared animated mascot in `CyberRobot`, using a locally hosted CC0 GLB with cloned materials and browser-resolved theme colors; mount only on client-rendered routes so 3D does not affect server rendering.

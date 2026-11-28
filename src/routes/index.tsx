@@ -2,10 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Check, Copy, ShieldCheck, Terminal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import terminalAsset from "@/assets/cyber-terminal.png.asset.json";
+import { CyberRobot } from "@/components/CyberRobot";
 import { COMMERCIAL_PLANS, MODULES_DATA, WHATSAPP_URL, type CommercialPlan } from "@/lib/cyber";
 
 export const Route = createFileRoute("/")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "CYBER AI — Inteligência artificial para cibersegurança" },
@@ -58,19 +59,19 @@ function IndexPage() {
           <a href="#ferramentas">Ferramentas</a><a href="#planos">Planos</a><a href="#sobre">Sobre</a><a href="#suporte">Suporte</a>
         </nav>
         <div className="terminal-access">
-          <Button asChild variant="outline" className="terminal-button" size="sm"><Link to="/admin/login"><ShieldCheck aria-hidden="true" />Painel administrativo</Link></Button>
+          <Button asChild variant="ghost" size="icon" className="terminal-admin-access"><Link to="/admin/login" aria-label="Painel administrativo" title="Painel administrativo"><ShieldCheck aria-hidden="true" /></Link></Button>
           <Button asChild className="terminal-button" size="sm"><Link to="/cliente">Área do cliente<ArrowUpRight aria-hidden="true" /></Link></Button>
         </div>
       </header>
       <main>
         <section id="inicio" className="terminal-hero">
-          <img src={terminalAsset.url} alt="Rosto digital formado por linhas de código verde" className="terminal-hero-image" fetchPriority="high" />
+          <CyberRobot className="terminal-hero-robot" />
           <div className="terminal-hero-content">
             <p className="terminal-eyebrow"><span className="terminal-status" />CIBERSEGURANÇA DEFENSIVA</p>
             <h1>CYBER AI<span className="terminal-cursor">_</span></h1>
-            <p className="terminal-tagline">Inteligência artificial.<br />Segurança de verdade.</p>
+            <p className="terminal-tagline">Inteligência artificial. Segurança de verdade.</p>
             <p className="terminal-description">Análise de ameaças, segurança digital e engenharia social ética. Conhecimento para quem está do lado da defesa.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Button asChild className="terminal-button" size="lg"><Link to="/cliente">ACESSAR IA<ArrowUpRight aria-hidden="true" /></Link></Button>
               <Button asChild variant="outline" className="terminal-button" size="lg"><a href="#planos">CONHECER PLANOS<ArrowDown aria-hidden="true" /></a></Button>
             </div>

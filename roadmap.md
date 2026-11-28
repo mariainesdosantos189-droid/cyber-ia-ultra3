@@ -1,10 +1,10 @@
 # Roadmap
 
 ## Open
-- [ ] Renovar a página inicial com o visual de terminal verde da referência, preservando planos e acessos
-- [ ] Confirmar com o usuário que ele entrou em /admin/login com a própria senha (só ele sabe a senha)
 
 ## Done
+- [x] Centralizar boneco 3D animado, unificar tema verde dos painéis e tornar acesso administrativo discreto
+- [x] Conferir visual de terminal da página inicial e acesso autenticado do administrador
 - [x] Adicionar botão de reset (Restaurar padrão) nas Configurações do painel administrativo
 - [x] Decidir nome do terceiro plano: manter INTERMEDIÁRIO
 - [x] Atualizar preços: Diário R$ 9,90/dia, Basic R$ 29,90/mês, Intermediário R$ 59,90/mês, PRO V3 R$ 99,90/mês

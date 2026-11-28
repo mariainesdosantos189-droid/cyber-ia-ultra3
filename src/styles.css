@@ -84,47 +84,51 @@
 
 :root {
   color-scheme: dark;
-  --radius: 0.75rem;
-  --background: oklch(0.115 0.018 265);
-  --foreground: oklch(0.945 0.012 255);
-  --card: oklch(0.155 0.025 265);
-  --card-foreground: oklch(0.945 0.012 255);
-  --popover: oklch(0.155 0.025 265);
-  --popover-foreground: oklch(0.945 0.012 255);
-  --primary: oklch(0.81 0.155 215);
-  --primary-foreground: oklch(0.14 0.03 220);
-  --secondary: oklch(0.185 0.03 265);
-  --secondary-foreground: oklch(0.945 0.012 255);
-  --muted: oklch(0.185 0.028 265);
-  --muted-foreground: oklch(0.67 0.026 260);
-  --accent: oklch(0.21 0.04 275);
-  --accent-foreground: oklch(0.945 0.012 255);
-  --destructive: oklch(0.67 0.21 15);
-  --destructive-foreground: oklch(0.98 0.005 255);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.81 0.155 215);
-  --cyber-blue: oklch(0.81 0.155 215);
-  --cyber-violet: oklch(0.62 0.235 288);
-  --cyber-gold: oklch(0.8 0.13 84);
-  --cyber-whatsapp: oklch(0.74 0.18 148);
-  --cyber-surface: oklch(0.165 0.028 265);
-  --cyber-input: oklch(0.13 0.02 265);
-  --cyber-bubble-me: oklch(0.31 0.085 255);
-  --cyber-bubble-them: oklch(0.22 0.075 292);
-  --chart-1: oklch(0.81 0.155 215);
-  --chart-2: oklch(0.62 0.235 288);
-  --chart-3: oklch(0.8 0.13 84);
-  --chart-4: oklch(0.74 0.18 148);
-  --chart-5: oklch(0.67 0.21 15);
-  --sidebar: oklch(0.145 0.022 265);
-  --sidebar-foreground: oklch(0.945 0.012 255);
-  --sidebar-primary: oklch(0.81 0.155 215);
-  --sidebar-primary-foreground: oklch(0.14 0.03 220);
-  --sidebar-accent: oklch(0.2 0.035 265);
-  --sidebar-accent-foreground: oklch(0.945 0.012 255);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.81 0.155 215);
+  --radius: 0.375rem;
+  --background: oklch(0.12 0.006 170);
+  --foreground: oklch(0.94 0.008 150);
+  --card: oklch(0.155 0.007 170);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.86 0.25 148);
+  --primary-foreground: oklch(0.13 0.02 150);
+  --secondary: oklch(0.22 0.012 170);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.72 0.014 160);
+  --accent: oklch(0.23 0.035 150);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.72 0.19 25);
+  --destructive-foreground: var(--foreground);
+  --border: oklch(0.85 0.03 150 / 18%);
+  --input: var(--border);
+  --ring: var(--primary);
+  --cyber-blue: var(--primary);
+  --cyber-violet: oklch(0.77 0.11 190);
+  --cyber-gold: oklch(0.84 0.13 90);
+  --cyber-whatsapp: var(--primary);
+  --cyber-surface: var(--card);
+  --cyber-input: var(--background);
+  --cyber-bubble-me: oklch(0.25 0.05 150);
+  --cyber-bubble-them: var(--card);
+  --chart-1: var(--primary);
+  --chart-2: var(--cyber-violet);
+  --chart-3: var(--cyber-gold);
+  --chart-4: var(--muted-foreground);
+  --chart-5: var(--destructive);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --terminal-glow: oklch(0.86 0.25 148 / 20%);
+  --terminal-overlay: oklch(0.12 0.006 170 / 88%);
+  --shadow-lift: 0 16px 32px oklch(0.05 0.006 170 / 45%);
+  --grid-line: oklch(0.85 0.03 150 / 4%);
 }
 
 .dark {
@@ -151,9 +155,10 @@
 
 /* CYBER AI shared visual system */
 .cyber-bg-portal {
-  background:
-    radial-gradient(1000px 500px at 80% -10%, oklch(0.62 0.235 288 / 22%), transparent),
-    var(--background);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-color: var(--background);
+  font-family: var(--font-sans);
 }
 
 .cyber-chrome {
@@ -179,25 +184,23 @@
 }
 
 .cyber-brand {
-  font-family: var(--font-display);
-  font-weight: 900;
-  letter-spacing: 0.24em;
-  background: linear-gradient(180deg, oklch(0.99 0.003 260), oklch(0.62 0.025 260));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--primary);
 }
-
 .cyber-card {
   background-color: var(--card);
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: 6px;
+  animation: cyber-enter 600ms ease both;
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
 }
 
 .cyber-input {
   width: 100%;
   padding: 0.7rem 0.85rem;
-  border-radius: 0.625rem;
+  border-radius: 4px;
   border: 1px solid var(--border);
   background-color: var(--cyber-input);
   color: var(--foreground);
@@ -216,10 +219,10 @@
   justify-content: center;
   gap: 0.45rem;
   padding: 0.72rem 1.2rem;
-  border-radius: 0.75rem;
+  border-radius: 4px;
   font-weight: 700;
   font-size: 0.82rem;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
   border: 1px solid var(--border);
   background-color: var(--secondary);
   color: var(--foreground);
@@ -230,7 +233,7 @@
 
 .cyber-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px oklch(0.81 0.155 215 / 28%);
+  box-shadow: var(--shadow-lift);
 }
 
 .cyber-btn:disabled {
@@ -239,7 +242,7 @@
 }
 
 .cyber-btn-primary {
-  background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-violet));
+  background: var(--primary);
   color: var(--primary-foreground);
   border-color: transparent;
 }
@@ -348,7 +351,7 @@
 .cyber-list-item:hover,
 .cyber-list-item-active {
   border-color: var(--cyber-blue);
-  background-color: oklch(0.18 0.03 265 / 70%);
+  background-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -360,40 +363,31 @@
   }
 }
 
-/* Terminal palette is scoped to the commercial homepage, not the portals. */
-.terminal-home {
-  --background: oklch(0.12 0.006 170);
-  --foreground: oklch(0.94 0.008 150);
-  --card: oklch(0.155 0.007 170);
-  --primary: oklch(0.86 0.25 148);
-  --primary-foreground: oklch(0.13 0.02 150);
-  --secondary: oklch(0.18 0.008 170);
-  --muted-foreground: oklch(0.67 0.014 160);
-  --border: oklch(0.85 0.03 150 / 18%);
-  --input: var(--border);
-  --accent: oklch(0.23 0.035 150);
-  --accent-foreground: var(--foreground);
-  --ring: var(--primary);
-  --terminal-glow: oklch(0.86 0.25 148 / 25%);
-  --terminal-overlay: oklch(0.12 0.006 170 / 88%);
-  font-family: "Courier New", monospace;
-  letter-spacing: 0;
-}
+/* Shared terminal tokens apply to every screen. */
+.terminal-home { font-family: "Courier New", monospace; letter-spacing: 0; }
 .terminal-home a { transition: color 150ms ease; }
 .terminal-home nav a:hover { color: var(--primary); }
 .terminal-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 5%; border-bottom: 1px solid var(--border); background: var(--background); }
 .terminal-logo { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; white-space: nowrap; }
 .terminal-access { display: flex; gap: 10px; }
 .terminal-button { border-radius: 2px; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0; min-height: 40px; }
-.terminal-hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 590px; height: min(740px, 76dvh); overflow: hidden; border-bottom: 1px solid var(--border); }
-.terminal-hero-image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.terminal-hero-content { margin-left: 43%; padding: 55px 5% 85px 0; max-width: 780px; }
+.terminal-hero { position: relative; isolation: isolate; min-height: 660px; height: min(740px, 74dvh); overflow: hidden; border-bottom: 1px solid var(--border); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 64px 64px; }
+.terminal-hero-content { position: relative; text-align: center; width: 100%; padding: 30px 5% 75px; pointer-events: none; }
+.terminal-hero-content a { pointer-events: auto; }
+.terminal-hero-content .terminal-eyebrow { justify-content: center; }
+.cyber-robot { position: relative; }
+.terminal-hero-robot { position: absolute; inset: 165px 0 230px; }
+.terminal-hero-content .terminal-tagline { margin-top: 290px; }
+.terminal-admin-access { color: var(--muted-foreground); border-radius: 3px; }
+.portal-auth-robot { width: 100%; height: 185px; max-width: 420px; margin: -20px auto 0; }
+.portal-auth-form { border-top: 1px solid var(--primary); animation: cyber-enter 600ms ease both; }
+.portal-sidebar-robot { height: 145px; margin-top: 8px; }
 .terminal-eyebrow { display: flex; align-items: center; gap: 9px; color: var(--primary); font-size: 11px; line-height: 1.7; font-weight: 700; }
 .terminal-status { width: 5px; height: 5px; background: var(--primary); }
 .terminal-hero h1 { margin: 20px 0; font-size: 82px; font-weight: 700; line-height: 1; white-space: nowrap; color: var(--primary); text-shadow: 0 0 26px var(--terminal-glow); }
 .terminal-cursor { font-size: 0.65em; animation: terminal-blink 1.6s steps(1) infinite; }
 .terminal-tagline { font-size: 23px; line-height: 1.4; }
-.terminal-description { margin-top: 18px; max-width: 48ch; color: var(--muted-foreground); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; }
+.terminal-description { margin: 14px auto 0; max-width: 60ch; color: var(--muted-foreground); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; }
 .terminal-hero-foot { position: absolute; bottom: 0; left: 5%; right: 5%; display: flex; align-items: center; justify-content: space-between; padding: 20px 0; color: var(--muted-foreground); font-size: 10px; }
 .terminal-section { padding: 75px 5%; border-bottom: 1px solid var(--border); }
 .terminal-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
@@ -416,16 +410,19 @@
 @keyframes terminal-blink { 50% { opacity: 0; } }
 @media (max-width: 1023px) {
   .terminal-hero h1 { font-size: 62px; }
-  .terminal-hero-content { margin-left: 40%; }
+  
   .terminal-tagline { font-size: 21px; }
 }
 @media (max-width: 639px) {
   .terminal-header { flex-wrap: wrap; gap: 16px; padding: 16px 6%; }
-  .terminal-access { width: 100%; gap: 8px; }
-  .terminal-access .terminal-button { flex: 1; padding: 0 8px; font-size: 10px; min-width: 0; }
-  .terminal-hero { height: auto; min-height: 610px; align-items: flex-end; }
-  .terminal-hero-image { height: 350px; object-position: 15% center; }
-  .terminal-hero-content { width: 100%; margin: 0; padding: 24px 6% 74px; margin-top: 265px; background: var(--terminal-overlay); }
+  .terminal-access { gap: 8px; margin-left: auto; }
+  .terminal-access .terminal-button { padding: 0 8px; font-size: 10px; min-width: 0; }
+  .terminal-hero { height: auto; min-height: 660px; }
+  .terminal-hero-robot { inset: 140px 0 270px; }
+  .terminal-hero-content { padding: 26px 6% 74px; }
+  .terminal-hero-content .terminal-tagline { margin-top: 255px; }
+  .portal-sidebar-robot { display: none; }
+  .terminal-logo { font-size: 17px; }
   .terminal-hero h1 { font-size: 54px; margin: 14px 0; }
   .terminal-tagline { font-size: 19px; }
   .terminal-description { font-size: 14px; margin-top: 12px; }
@@ -441,3 +438,16 @@
   .terminal-footer { padding-inline: 6%; }
 }
 @media (prefers-reduced-motion: reduce) { .terminal-cursor { animation: none; } }
+
+@keyframes cyber-enter { from { opacity: 0; transform: perspective(900px) rotateX(5deg) translateY(14px); } to { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0); } }
+.terminal-module, .terminal-plan, .cyber-bubble { animation: cyber-enter 600ms ease both; }
+.terminal-module, .terminal-plan { transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .terminal-plan:hover, .cyber-card:hover { transform: perspective(1000px) rotateX(2deg) translateY(-4px); border-color: var(--primary); box-shadow: var(--shadow-lift); }
+  .terminal-module:hover { transform: perspective(1000px) rotateY(-1deg) translateX(4px); }
+}
+.cyber-bg-portal h2 { letter-spacing: 0; font-family: "Courier New", monospace; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .terminal-module, .terminal-plan, .cyber-card, .cyber-bubble, .portal-auth-form { animation: none; transform: none; }
+}
